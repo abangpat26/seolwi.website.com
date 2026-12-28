@@ -1306,6 +1306,22 @@ html,body{overflow-x:hidden}
 .sitemap li a::before{content:"—";color:#9a9b9f;font-size:12px}
 .sitemap li a:hover{background:var(--ink);color:#fff;text-decoration:none}
 .sitemap li a:hover::before{color:var(--acc)}
+
+/* ===== 7차 보정 (모바일) ===== */
+#boot{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (max-width:480px){
+  .boot-core{padding:26px 22px 24px}
+  .boot-emblem{width:60px;height:60px}
+  .boot-logo{inset:10px}
+  .boot-name{left:102px;right:20px;top:28px}
+  .boot-name strong{font-size:30px}
+  .boot-name span{font-size:8.5px;letter-spacing:.12em;margin-top:7px;line-height:1.5}
+  .boot-path{margin-top:22px}
+}
+@media (max-width:760px){
+  .nav .dropdown a{color:#2a2c31;font-weight:500}
+  .nav .dropdown a:hover,.nav .dropdown a.active{background:var(--acc);color:#fff;font-weight:800}
+}
 </style>
 </head>
 <body>
