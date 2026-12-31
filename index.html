@@ -1322,6 +1322,131 @@ html,body{overflow-x:hidden}
   .nav .dropdown a{color:#2a2c31;font-weight:500}
   .nav .dropdown a:hover,.nav .dropdown a.active{background:var(--acc);color:#fff;font-weight:800}
 }
+
+/* ===== 8차: 경보 현황 · 카운트다운 · 신고센터 · 출입증 ===== */
+.z-lv{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:2px 8px;font-size:12px;font-weight:800;letter-spacing:.02em;border:1px solid var(--ink);line-height:1.5;white-space:nowrap;background:transparent;color:var(--ink)}
+.z-lv.lv0{border-color:#a3a39e;color:#6b6d72}
+.z-lv.lv1{border-color:var(--ink);color:var(--ink)}
+.z-lv.lv2{background:var(--acc);border-color:var(--acc);color:#fff}
+.z-lv.lv3{background:#c0262d;border-color:#c0262d;color:#fff}
+.status-strip{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:0;margin:18px 0 0;border:1px solid var(--ink);background:#f2f1ed}
+.ss-count,.ss-alert{padding:18px 22px;position:relative;min-width:0}
+.ss-count{border-right:1px solid var(--ink);display:flex;flex-direction:column}
+.ss-label{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px}
+.ss-label span{display:inline-block;background:var(--ink);color:#fff;font-size:10.5px;letter-spacing:.14em;padding:2px 7px;font-weight:700}
+.ss-title{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.ss-time{margin:8px 0 2px;display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums}
+.ss-time b{font-size:34px;font-weight:900;color:var(--acc);letter-spacing:-.03em;line-height:1}
+.ss-time span{font-size:22px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.ss-date{margin:0;font-size:12.5px;color:var(--muted)}
+.ss-live{margin:10px 0 0;font-size:12.5px;color:var(--ink);display:flex;align-items:center;gap:7px}
+.ss-live i{width:7px;height:7px;background:#c0262d;flex:0 0 auto;animation:ssBlink 1.2s steps(1) infinite}
+@keyframes ssBlink{50%{opacity:.15}}
+.ss-link{margin-top:auto;padding-top:12px;font-size:12.5px;font-weight:700;color:var(--ink);align-self:flex-start;border-bottom:1px solid currentColor}
+.ss-link:hover{color:var(--acc)}
+.ss-alert{display:flex;flex-direction:column}
+.ss-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ss-upd{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ss-top{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.ss-top span{font-size:12.5px;color:var(--muted)}
+.ss-top b{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.ss-top em{font-style:normal;font-size:12.5px;color:var(--ink)}
+.ss-top.lv2 b{color:var(--acc)} .ss-top.lv3 b{color:#c0262d}
+.ss-zones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ss-zones li{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 8px;background:#fff;border:1px solid #d6d5cf}
+.ss-zones .z-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss-zones .z-lv{min-width:38px;font-size:11px;padding:1px 6px}
+@media (max-width:900px){.status-strip{grid-template-columns:1fr}.ss-count{border-right:0;border-bottom:1px solid var(--ink)}.ss-zones{grid-template-columns:repeat(2,1fr)}}
+
+/* 신고센터 경보판 */
+.ab-summary{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--ink);background:#f2f1ed;margin:0 0 10px}
+.ab-summary span{font-size:13px;color:var(--muted)}
+.ab-summary b{font-size:26px;font-weight:900;letter-spacing:-.02em}
+.ab-summary em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.ab-summary.lv2{border-left:6px solid var(--acc)} .ab-summary.lv2 b{color:var(--acc)}
+.ab-summary.lv3{border-left:6px solid #c0262d} .ab-summary.lv3 b{color:#c0262d}
+.ab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ab-zone{border:1px solid #cfcdc7;background:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;border-top:4px solid #cfcdc7}
+.ab-zone.lv1{border-top-color:var(--ink)} .ab-zone.lv2{border-top-color:var(--acc)} .ab-zone.lv3{border-top-color:#c0262d}
+.ab-code{margin:0;font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.ab-zone strong{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.ab-zone select{padding:4px 6px;border:1px solid var(--ink);background:#fff;font:inherit;font-size:13px}
+.ab-desc{margin:0;font-size:12px;color:var(--muted);line-height:1.5}
+.ab-admin{grid-column:1/-1;margin-top:6px}
+.ab-admin label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+.ab-admin textarea{width:100%;min-height:70px;border:1px solid var(--ink);padding:10px;font:inherit;box-sizing:border-box}
+.ab-note{margin:10px 0 0;font-size:13px;color:var(--ink)}
+.ab-legend{list-style:none;margin:12px 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--muted)}
+.ab-legend li{display:flex;align-items:center;gap:6px}
+.ab-legend .z-lv{min-width:38px;font-size:11px;padding:0 6px}
+@media (max-width:760px){.ab-grid{grid-template-columns:repeat(2,1fr)}}
+.rp-tabs{display:flex;border-bottom:2px solid var(--ink);margin:0 0 20px}
+.rp-tabs button{flex:0 0 auto;background:transparent;border:0;padding:11px 22px;font:inherit;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer;position:relative}
+.rp-tabs button.on{background:var(--ink);color:#fff}
+.rp-hint{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.rp-proc{border:1px solid var(--ink);background:#141518;color:#d9dbe0;padding:18px 22px;font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:13.5px}
+.rp-proc-h{margin:0 0 10px;color:#fff;font-weight:700;font-family:var(--font)}
+.rp-proc-h::after{content:"_";animation:ssBlink 1s steps(1) infinite;margin-left:2px}
+.rp-proc ol{list-style:none;margin:0;padding:0}
+.rp-proc li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #33353b;animation:rpIn .25s ease both}
+.rp-proc li span::before{content:"▸ ";color:#5b7cff}
+.rp-proc li b{color:#8da2ff;font-weight:700;white-space:nowrap}
+.rp-proc li.bad b{color:#ff5a5f}
+.rp-proc.egg li:nth-child(n+3){animation:rpIn .25s ease both,rpJit 2.2s steps(2) infinite}
+@keyframes rpIn{from{opacity:0;transform:translateX(-6px)}}
+@keyframes rpJit{0%,92%{transform:none}93%{transform:translateX(3px);opacity:.6}96%{transform:translateX(-2px)}}
+.rp-receipt{margin-top:16px;border:1px solid var(--ink);background:#fff;padding:20px 22px;position:relative}
+.rp-receipt::before{content:"";position:absolute;left:-1px;top:-1px;width:14px;height:14px;border:solid var(--acc);border-width:3px 0 0 3px}
+.rp-rc-h{margin:0 0 14px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:10px}
+.rp-rc-h span{background:var(--acc);color:#fff;font-size:10.5px;letter-spacing:.16em;padding:2px 8px;font-weight:700}
+.rp-receipt dl{display:grid;grid-template-columns:110px 1fr;margin:0;border-top:1px solid var(--ink)}
+.rp-receipt dt,.rp-receipt dd{margin:0;padding:9px 10px;border-bottom:1px solid #dddcd6;font-size:14px}
+.rp-receipt dt{background:#f2f1ed;font-weight:700;color:var(--ink)}
+.rp-no{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-weight:700;letter-spacing:.04em}
+.rp-rc-note{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.rp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.rp-receipt.egg{background:#f6f3f1;border-color:#5c1215}
+.rp-receipt.egg::before{border-color:#c0262d}
+.rp-receipt.egg .rp-rc-h span{background:#c0262d}
+.rp-receipt.egg dl{border-top-color:#5c1215}
+.rp-receipt.egg dt{background:#ece4e1}
+.rp-bad{color:#c0262d;font-weight:800}
+.rp-whisper{margin:16px 0 0;font-family:"Noto Serif KR","Batang",serif;color:#8a1c20;font-size:14px;opacity:0;animation:rpWhisper 6s 1.8s ease forwards}
+@keyframes rpWhisper{0%{opacity:0;filter:blur(3px)}25%{opacity:.9;filter:none}70%{opacity:.9}100%{opacity:.18}}
+.rp-find{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:16px 18px;border:1px solid var(--ink);background:#f2f1ed}
+.rp-find label{font-weight:700;font-size:14px}
+.rp-find input{flex:1 1 220px;min-width:0;padding:9px 12px;border:1px solid var(--ink);font:inherit;font-family:"SFMono-Regular",Menlo,Consolas,monospace;background:#fff}
+#rpStatus{margin-top:16px}
+.rp-track{border:1px solid var(--ink);background:#fff;padding:18px 22px}
+.rp-track-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--ink);font-size:14px}
+.rp-track-h b{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:15px}
+.rp-track ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.rp-track ol::before{content:"";position:absolute;left:10%;right:10%;top:7px;height:2px;background:#d6d5cf}
+.rp-track li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;position:relative}
+.rp-dot{width:16px;height:16px;background:#fff;border:2px solid #b5b4ae;box-sizing:border-box;position:relative;z-index:1}
+.rp-track li.done .rp-dot{background:var(--ink);border-color:var(--ink)}
+.rp-track li.now .rp-dot{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 4px rgba(31,79,255,.18)}
+.rp-track li strong{font-size:13.5px;margin-top:6px}
+.rp-track li.now strong{color:var(--acc)}
+.rp-track li em{font-style:normal;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.rp-track ol{grid-template-columns:1fr;gap:12px}.rp-track ol::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto}.rp-track li{flex-direction:row;align-items:center;text-align:left;gap:10px}.rp-track li strong{margin:0}.rp-receipt dl{grid-template-columns:92px 1fr}}
+.rp-recent{margin-top:22px}
+.rp-recent p{font-weight:700;font-size:14px;margin:0 0 8px}
+.rp-recent ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.rp-recent li{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid #dddcd6;font-size:13.5px;min-width:0}
+.rp-recent button{background:none;border:0;padding:0;font:inherit;font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-weight:700;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.rp-recent button:hover{color:var(--acc)}
+.rp-r-loc{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* 방문 출입증 */
+.vp-wrap{display:grid;grid-template-columns:1fr;gap:22px}
+.vp-preview{max-width:640px;width:100%;margin:0 auto}
+.vp-preview img{display:block;width:100%;height:auto;border:1px solid var(--ink);box-shadow:6px 6px 0 rgba(20,21,24,.12);background:#f2f1ed}
+.vp-preview p{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.vp-file{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vp-file input{font-size:13px;max-width:100%}
+@media (max-width:900px){.vp-wrap{grid-template-columns:1fr}.vp-preview{position:static;order:-1}}
+@media (max-width:480px){.ss-zones li{padding:6px;gap:6px}.ss-zones .z-name{font-size:12px}}
 </style>
 </head>
 <body>
@@ -1435,6 +1560,8 @@ html,body{overflow-x:hidden}
       <p><b>The Singularity is near, and it will rewrite what it means to be human.</b>The ultimate destination of human innovation is the Singularity.</p>
       <span class="mf-year">2032</span>
     </div>
+
+    <section class="status-strip" id="statusStrip" aria-label="다음 일정 및 특이재난 경보 현황"></section>
 
     <section class="fav-bar" aria-label="자주 찾는 메뉴">
       <h2 class="fav-title">자주 찾는 메뉴</h2>
@@ -1751,7 +1878,8 @@ const MENU = [
     { label: "지원 신청", route: "civil-recruit" },
     { label: "설문조사", route: "civil-survey" },
     { label: "자주묻는질문", route: "civil-faq" },
-    { label: "특수상황 신고센터", route: "civil-report" }
+    { label: "특수상황 신고센터", route: "civil-report" },
+    { label: "방문 출입증 발급", route: "visit-pass" }
   ]},
   { group: "뉴스·소식", items: [
     { label: "연구·발간자료", route: "board/news-research" },
@@ -1940,6 +2068,9 @@ const PAGES = {
   "civil-report": { group: "참여·소통", label: "특수상황 신고센터", title: "24시간 특수상황 신고센터", cat: "민원·참여",
     dept: "백호(기동·구조부) 긴급출동상황실", tel: "02-0000-0401", updated: "2026-11-05",
     guide: { title: "24시간 특수위해요소 신고", desc: "원인 불명의 위해요소, 미인가 출입자 또는 긴급 위기상황 목격 시 신고해 주십시오. 백호·청룡 상황실로 즉시 전달됩니다." } },
+  "visit-pass": { group: "참여·소통", label: "방문 출입증 발급", title: "설위부 방문 출입증 발급", cat: "민원·참여",
+    dept: "주작(방호·관리부) 출입관리과", tel: "02-0000-0305", updated: "2027-01-01",
+    guide: { title: "방문 출입증 온라인 발급", desc: "설위부 청사를 방문하시는 분은 출입증을 미리 발급받아 주십시오. 성명과 소속을 입력하면 출입증이 바로 만들어지며, 이미지로 저장할 수 있습니다." } },
   "work-main": { group: "업무안내", label: "주요업무", title: "설위부 주요업무 안내", cat: "업무·기관안내",
     dept: "황룡(중앙지휘부) 작전총괄과", tel: "02-0000-0101", updated: "2026-11-05",
     guide: { title: "설위부 주요업무", desc: "설위부가 수행하는 핵심 업무 분야와 분야별 주관 부대를 안내합니다." } },
@@ -2267,24 +2398,25 @@ const RENDER = {
   },
 
   "civil-report": () => `
-    <div class="consent alert">
-      <strong>긴급 신고 시 유의사항</strong>
-      현장에서 즉각적인 위험이 발생하고 있는 경우, 먼저 안전거리(300m 이상)를 확보한 뒤 신고해 주십시오.
-      접수된 신고는 백호(기동·구조부) 긴급출동상황실과 청룡(전투·진압부) 상황실로 동시에 전달됩니다.
+    <div id="rpBoard"></div>
+    <div class="rp-tabs" role="tablist" aria-label="신고센터 메뉴">
+      <button type="button" role="tab" data-rptab="new">신고 접수</button>
+      <button type="button" role="tab" data-rptab="find">접수 조회</button>
     </div>
-    <form class="gov-form" id="reportForm">
-      <div class="form-row"><label for="rpTel">신고자 연락처 <span class="req">*</span></label><input id="rpTel" required placeholder="연락 가능한 전화번호" inputmode="tel"></div>
-      <div class="form-row"><label for="rpLoc">발생 위치 <span class="req">*</span></label><input id="rpLoc" required placeholder="주소 또는 인근 건물·지형지물"></div>
-      <div class="form-row"><label for="rpLv">위험 등급 <span class="req">*</span></label>
-        <select id="rpLv">
-          <option>긴급 — 즉각적인 출동 및 인명 구조 필요</option>
-          <option>경계 — 통제구역 외곽 이상 징후 발견</option>
-          <option>관찰 — 단순 위험요인 제보</option>
-        </select>
-      </div>
-      <div class="form-row"><label for="rpBody">상세 정황 <span class="req">*</span></label><textarea id="rpBody" required placeholder="목격 시각과 상황을 기재해 주십시오."></textarea></div>
-      <div class="form-actions"><button type="submit" class="btn-navy lg red">긴급 신고 접수</button></div>
-    </form>`,
+    <div id="rpPanel"></div>`,
+
+  "visit-pass": () => `
+    <div class="vp-wrap">
+      <div class="vp-preview"><img id="vpImg" alt="방문 출입증 미리보기"><p>※ 저장 버튼이 동작하지 않는 환경에서는 미리보기 이미지를 길게 눌러 저장해 주십시오.</p></div>
+      <form class="gov-form" id="vpForm" onsubmit="return false">
+        <div class="form-row"><label for="vpName">성명 <span class="req">*</span></label><input id="vpName" maxlength="14" placeholder="성명 또는 코드명" autocomplete="off"></div>
+        <div class="form-row"><label for="vpOrg">소속</label><select id="vpOrg">${Object.keys(VP_ORG).map(k => `<option>${k}</option>`).join("")}</select></div>
+        <div class="form-row"><label for="vpPurpose">방문 목적</label><select id="vpPurpose">${VP_PURPOSE.map(k => `<option>${k}</option>`).join("")}</select></div>
+        <div class="form-row"><label for="vpPhoto">사진 (선택)</label><div class="vp-file"><input type="file" id="vpPhoto" accept="image/*"><button type="button" class="btn-line" id="vpReset">사진 빼기</button></div></div>
+        <p class="rp-hint">※ 사진과 입력 내용은 기기 안에서만 처리되며 서버로 전송되지 않습니다. 본 출입증은 창작 세계관 속 가상 기관의 연출입니다.</p>
+        <div class="form-actions"><button type="button" class="btn-navy lg" id="vpSave">출입증 저장 (PNG)</button></div>
+      </form>
+    </div>`,
 
   "work-main": () => `
     <table class="tbl">
@@ -2729,6 +2861,8 @@ function renderPage(id) {
     guide: pg.guide, info: { dept: pg.dept, tel: pg.tel, date: pg.updated } });
   if (id === "civil-recruit") loadRecruitList();
   if (id === "civil-survey") { loadSurveyStats(); loadMultiSetting(); }
+  if (id === "civil-report") initReport();
+  if (id === "visit-pass") initPass();
 }
 
 function renderNotFound() {
@@ -2904,9 +3038,6 @@ document.addEventListener("click", e => {
   }
   const al = e.target.closest("[data-alert]");
   if (al) alert(al.dataset.alert);
-});
-document.addEventListener("submit", e => {
-  if (e.target.id === "reportForm") { e.preventDefault(); alert("신고가 접수되어 백호(기동·구조부) 및 청룡(전투·진압부) 상황실로 전달되었습니다."); e.target.reset(); }
 });
 document.addEventListener("keydown", e => {
   if (forcing) { e.preventDefault(); e.stopPropagation(); return; }
@@ -4192,23 +4323,424 @@ function route() {
 })();
 
 
+/* 세계관 날짜: 실제 2027-01-16(한국 시간) = 세계관 2032-01-02 */
+const WORLD_OFFSET = Date.UTC(2032, 0, 2) - Date.UTC(2027, 0, 16);
+const toWorld = (d = new Date()) => new Date(d.getTime() + 9 * 3600e3 + WORLD_OFFSET); /* getUTC* 로 읽기 */
 /* 경로 표시줄: 현재 페이지와 날짜 */
 const MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 function updatePathbar() {
   const pb = document.getElementById("pbPath"); if (!pb) return;
   const parts = document.title.split(" | ").filter(t => t && t !== SITE && !t.includes("국가특이재난관리본부 직속"));
   pb.textContent = parts.length ? parts.reverse().join("/") : "홈";
-  const d = new Date(Date.now() + 9 * 3600e3);
+  const d = toWorld();
   document.getElementById("pbDay").textContent = String(d.getUTCDate()).padStart(2, "0");
   document.getElementById("pbMon").textContent = MON[d.getUTCMonth()];
+  const yr = document.getElementById("pbMon").nextSibling;
+  if (yr) yr.nodeValue = String(d.getUTCFullYear());
 }
 window.addEventListener("hashchange", () => setTimeout(updatePathbar, 0));
+/* =========================================================
+   특이재난 경보 현황 · 다음 일정 카운트다운 · 특수상황 신고 · 방문 출입증
+   ========================================================= */
+const ALERT_LEVELS = ["정상", "관찰", "경계", "긴급"];
+const ALERT_DESC = ["특이 징후 없음", "이상 징후 감시 중", "통제구역 외곽 이상 반응", "특이재난 발생 · 접근 금지"];
+const ALERT_ZONES = [
+  { code: "SZ-01", name: "종로·중구", sub: "도심권" },
+  { code: "SZ-02", name: "용산", sub: "본부 일대" },
+  { code: "SZ-03", name: "마포·서대문·은평", sub: "서북권" },
+  { code: "SZ-04", name: "강서·양천·구로", sub: "서남권" },
+  { code: "SZ-05", name: "영등포·동작·관악", sub: "서남권" },
+  { code: "SZ-06", name: "강남·서초", sub: "동남권" },
+  { code: "SZ-07", name: "송파·강동", sub: "동남권" },
+  { code: "SZ-08", name: "성북·노원·도봉", sub: "동북권" }
+];
+const pad2 = n => String(n).padStart(2, "0");
+const worldStamp = (d = new Date(), time = true) => { const w = toWorld(d);
+  return `${w.getUTCFullYear()}.${pad2(w.getUTCMonth() + 1)}.${pad2(w.getUTCDate())}` + (time ? ` ${pad2(w.getUTCHours())}:${pad2(w.getUTCMinutes())}` : ""); };
+let ALERT = {
+  updated: "",
+  note: "종로 일대는 발화 지점 주변 이상 반응으로 경계 단계를 유지합니다. 통제구역 접근을 삼가 주십시오.",
+  lv: { "SZ-01": 2, "SZ-02": 1, "SZ-03": 0, "SZ-04": 0, "SZ-05": 1, "SZ-06": 0, "SZ-07": 2, "SZ-08": 0 }
+};
+const alertMax = () => Math.max(...ALERT_ZONES.map(z => ALERT.lv[z.code] || 0));
+const alertUpdated = () => {
+  const m = String(ALERT.updated || "").match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
+  return m ? worldStamp(new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5])) : worldStamp(new Date(), false) + " 09:00";
+};
+
+function loadAlert() {
+  if (!RECRUIT_ENDPOINT) return;
+  recruitCall(new URLSearchParams({ action: "setting_get", key: "경보 현황" })).then(d => {
+    if (!d || !d.ok || !d.value) return;
+    const v = JSON.parse(d.value);
+    if (v && v.lv) ALERT = { updated: d.updated || "", note: String(v.note || ""), lv: v.lv };
+    renderStatusStrip();
+    if ($("rpBoard")) renderAlertBoard();
+  }).catch(() => {});
+}
+
+/* 다음 일정 */
+function schedStart(s) {
+  const m = s.period.match(/(\d{4})\.(\d{2})\.(\d{2})(?:\s+(\d{2}):(\d{2}))?/);
+  return m ? new Date(+m[1], m[2] - 1, +m[3], m[4] ? +m[4] : 0, m[5] ? +m[5] : 0) : null;
+}
+function schedEnd(s) {
+  const st = schedStart(s), m = s.period.match(/~\s*(?:(\d{4})\.)?(\d{2})\.(\d{2})/);
+  return m ? new Date(m[1] ? +m[1] : st.getFullYear(), m[2] - 1, +m[3], 23, 59, 59) : null;
+}
+function schedState(now = new Date()) {
+  const next = SCHEDULE.find(s => schedStart(s) > now);
+  const live = SCHEDULE.filter(s => { const a = schedStart(s), b = schedEnd(s); return b && a <= now && now <= b; });
+  return { next, live };
+}
+function countdownText(target, now = new Date()) {
+  let t = Math.max(0, Math.floor((target - now) / 1000));
+  const d = Math.floor(t / 86400); t %= 86400;
+  return { d, clock: `${pad2(Math.floor(t / 3600))}:${pad2(Math.floor(t % 3600 / 60))}:${pad2(t % 60)}` };
+}
+
+function renderStatusStrip() {
+  const box = $("statusStrip"); if (!box) return;
+  const { next, live } = schedState();
+  const top = alertMax();
+  const nextHtml = next ? (() => {
+    const st = schedStart(next), c = countdownText(st);
+    return `<strong class="ss-title">${esc(next.title)}</strong>
+      <p class="ss-time"><b id="ssD">${c.d ? "D-" + c.d : "D-DAY"}</b><span id="ssClock">${c.clock}</span></p>
+      <p class="ss-date">${esc(next.period)}${/\d{2}:\d{2}/.test(next.period) ? "" : " 00:00"} 시작</p>`;
+  })() : `<strong class="ss-title">모든 일정이 종료되었습니다</strong><p class="ss-date">함께해 주셔서 감사합니다.</p>`;
+  box.innerHTML = `
+    <div class="ss-count">
+      <p class="ss-label"><span>NEXT</span>다음 일정</p>
+      ${nextHtml}
+      ${live.length ? `<p class="ss-live"><i></i>진행 중 · ${live.map(s => esc(s.title)).join(", ")}</p>` : ""}
+      <a class="ss-link" href="#/work-schedule">전체 일정 보기 →</a>
+    </div>
+    <div class="ss-alert">
+      <div class="ss-head">
+        <p class="ss-label"><span>ALERT</span>특이재난 경보 현황</p>
+        <span class="ss-upd">${esc(alertUpdated())} 기준</span>
+      </div>
+      <div class="ss-top lv${top}"><span>서울 최고 단계</span><b>${ALERT_LEVELS[top]}</b><em>${ALERT_DESC[top]}</em></div>
+      <ul class="ss-zones">${ALERT_ZONES.map(z => { const l = ALERT.lv[z.code] || 0;
+        return `<li><span class="z-lv lv${l}">${ALERT_LEVELS[l]}</span><span class="z-name">${esc(z.name)}</span></li>`; }).join("")}</ul>
+      <a class="ss-link" href="#/civil-report">특수상황 신고센터 →</a>
+    </div>`;
+}
+setInterval(() => {
+  const clk = $("ssClock"); if (!clk || $("viewHome").hidden) return;
+  const { next } = schedState();
+  if (!next) return renderStatusStrip();
+  const c = countdownText(schedStart(next));
+  if (c.d === 0 && c.clock === "00:00:00") return setTimeout(renderStatusStrip, 1100);
+  clk.textContent = c.clock;
+  $("ssD").textContent = c.d ? "D-" + c.d : "D-DAY";
+}, 1000);
+
+/* 경보 현황판 (신고센터 상단, 관리자 수정) */
+function renderAlertBoard() {
+  const box = $("rpBoard"); if (!box) return;
+  const top = alertMax();
+  box.innerHTML = `
+    <div class="status-head" style="margin-top:0"><h2 class="sub-h">서울 권역별 특이재난 경보 현황</h2>${cpAdminBar()}</div>
+    <div class="ab-summary lv${top}"><span>서울 최고 단계</span><b>${ALERT_LEVELS[top]}</b><em>${esc(alertUpdated())} 기준 · 국가특이재난관리본부 상황관제실 발령</em></div>
+    <form id="abForm" class="ab-grid">${ALERT_ZONES.map(z => { const l = ALERT.lv[z.code] || 0;
+      return `<div class="ab-zone lv${l}">
+        <p class="ab-code">${z.code} · ${esc(z.sub)}</p>
+        <strong>${esc(z.name)}</strong>
+        ${cpAdmin ? `<select data-zone="${z.code}" aria-label="${esc(z.name)} 경보 단계">${ALERT_LEVELS.map((n, i) => `<option value="${i}"${i === l ? " selected" : ""}>${n}</option>`).join("")}</select>`
+          : `<span class="z-lv lv${l}">${ALERT_LEVELS[l]}</span>`}
+        <p class="ab-desc">${ALERT_DESC[l]}</p>
+      </div>`; }).join("")}
+      ${cpAdmin ? `<div class="ab-admin"><label for="abNote">안내 문구</label><textarea id="abNote" maxlength="400">${esc(ALERT.note)}</textarea>
+        <div class="form-actions"><button type="submit" class="btn-navy lg">경보 현황 저장</button><p class="apply-msg" id="abMsg" role="status"></p></div></div>` : ""}
+    </form>
+    ${!cpAdmin && ALERT.note ? `<p class="ab-note">※ ${esc(ALERT.note)}</p>` : ""}
+    <ul class="ab-legend">${ALERT_LEVELS.map((n, i) => `<li><span class="z-lv lv${i}">${n}</span>${ALERT_DESC[i]}</li>`).join("")}</ul>`;
+}
+document.addEventListener("submit", async e => {
+  if (e.target.id !== "abForm") return;
+  e.preventDefault();
+  const msg = (t, c) => { $("abMsg").textContent = t; $("abMsg").className = "apply-msg " + (c || ""); };
+  const lv = {};
+  e.target.querySelectorAll("select[data-zone]").forEach(s => { lv[s.dataset.zone] = +s.value; });
+  const note = $("abNote").value.trim();
+  msg("저장 중입니다…");
+  try {
+    const d = await sheetPost(new URLSearchParams({ action: "setting_set", key: "경보 현황", value: JSON.stringify({ lv, note }), admin: cpAdmin }));
+    if (!d || !d.ok) throw new Error((d && d.error) || "저장에 실패했습니다.");
+    ALERT = { updated: (() => { const n = new Date(); return `${n.getFullYear()}-${pad2(n.getMonth() + 1)}-${pad2(n.getDate())} ${pad2(n.getHours())}:${pad2(n.getMinutes())}`; })(), note, lv };
+    renderAlertBoard(); renderStatusStrip();
+    msg("저장했습니다.", "ok");
+  } catch (err) { msg(["load", "timeout"].includes(err.message) ? "시트에 연결하지 못했습니다." : err.message, "err"); }
+});
+
+/* ---------- 특수상황 신고 ---------- */
+const RP_KEY = "seolwi-report-log";
+const RP_LV = ["긴급", "경계", "관찰"];
+const rpLog = () => { try { return JSON.parse(localStorage.getItem(RP_KEY) || "[]"); } catch (e) { return []; } };
+const rpSave = list => { try { localStorage.setItem(RP_KEY, JSON.stringify(list.slice(0, 20))); } catch (e) {} };
+let rpTab = "new", rpFindNo = "";
+
+function initReport() { renderAlertBoard(); renderReportPanel(); }
+function renderReportPanel() {
+  document.querySelectorAll("[data-rptab]").forEach(b => { const on = b.dataset.rptab === rpTab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  const p = $("rpPanel"); if (!p) return;
+  p.innerHTML = rpTab === "new" ? reportFormHtml() : reportFindHtml();
+  if (rpTab === "find" && rpFindNo) showReportStatus(rpFindNo);
+}
+function reportFormHtml() {
+  return `
+    <div class="consent alert">
+      <strong>긴급 신고 시 유의사항</strong>
+      현장에서 즉각적인 위험이 발생하고 있는 경우, 먼저 안전거리(300m 이상)를 확보한 뒤 신고해 주십시오.
+      접수된 신고는 백호(기동·구조부) 긴급출동상황실과 청룡(전투·진압부) 상황실로 동시에 전달됩니다.
+    </div>
+    <form class="gov-form" id="reportForm">
+      <div class="form-row"><label for="rpTel">신고자 연락처 <span class="req">*</span></label><input id="rpTel" required maxlength="20" placeholder="연락 가능한 전화번호" inputmode="tel" autocomplete="off"></div>
+      <div class="form-row"><label for="rpLoc">발생 위치 <span class="req">*</span></label><input id="rpLoc" required maxlength="60" placeholder="주소 또는 인근 건물·지형지물" autocomplete="off"></div>
+      <div class="form-row"><label for="rpLv">위험 등급 <span class="req">*</span></label>
+        <select id="rpLv">
+          <option value="0">긴급 — 즉각적인 출동 및 인명 구조 필요</option>
+          <option value="1">경계 — 통제구역 외곽 이상 징후 발견</option>
+          <option value="2">관찰 — 단순 위험요인 제보</option>
+        </select>
+      </div>
+      <div class="form-row"><label for="rpBody">상세 정황 <span class="req">*</span></label><textarea id="rpBody" required maxlength="1000" placeholder="목격 시각과 상황을 기재해 주십시오."></textarea></div>
+      <p class="rp-hint">※ 본 신고센터는 창작 세계관 속 가상 기관의 연출입니다. 신고 내용은 서버로 전송되지 않으며, 접수번호는 이 브라우저에서만 조회할 수 있습니다.</p>
+      <div class="form-actions"><button type="submit" class="btn-navy lg red">긴급 신고 접수</button></div>
+    </form>`;
+}
+function reportFindHtml() {
+  const log = rpLog();
+  return `
+    <form class="rp-find" id="rpFind">
+      <label for="rpNo">접수번호</label>
+      <input id="rpNo" placeholder="예: SR-${worldStamp(new Date(), false).replace(/\./g, "")}-0000" value="${esc(rpFindNo)}" autocomplete="off" spellcheck="false">
+      <button type="submit" class="btn-navy lg">조회</button>
+    </form>
+    <div id="rpStatus"></div>
+    ${log.length ? `<div class="rp-recent"><p>이 브라우저에서 접수한 신고</p><ul>${log.map(r =>
+      `<li><button type="button" data-rpno="${esc(r.no)}">${esc(r.no)}</button><span class="z-lv lv${3 - r.lv}">${RP_LV[r.lv]}</span><span class="rp-r-loc">${esc(r.loc)}</span></li>`).join("")}</ul></div>` : ""}`;
+}
+function fakeCoord(s) {
+  let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  const lat = 37.45 + (h % 2400) / 10000, lon = 126.82 + ((h >>> 12) % 3200) / 10000;
+  return `${lat.toFixed(4)}N ${lon.toFixed(4)}E`;
+}
+const RP_DESK = lv => lv === 2 ? ["현무(정보·분석부) 위기정보상황실", "백호(기동·구조부) 긴급출동상황실"] : ["백호(기동·구조부) 긴급출동상황실", "청룡(전투·진압부) 상황실"];
+const RP_EGG_RE = /설위부|設衛部|이태원로|미귀|未歸|돌아오지|돌아와/;
+
+function runReport(form) {
+  const tel = $("rpTel").value.trim(), loc = $("rpLoc").value.trim(), body = $("rpBody").value.trim(), lv = +$("rpLv").value;
+  const egg = !EGG.seen("report") && RP_EGG_RE.test(loc + " " + body);
+  const now = new Date();
+  const no = `SR-${worldStamp(now, false).replace(/\./g, "")}-${String(Math.floor(Math.random() * 9000) + 1000)}`;
+  const desk = RP_DESK(lv);
+  const steps = egg
+    ? [["신고 접수", "완료"], ["발생 위치 좌표 변환", fakeCoord(loc)], ["동일 위치 기존 신고 조회", "1건"], ["기존 신고 대조", "일치"], ["신규 접수", "거부됨", "bad"]]
+    : [["신고 접수", "완료"], ["발생 위치 좌표 변환", fakeCoord(loc)], ["위험 등급 분류", RP_LV[lv]], [desk[0] + " 전달", "완료"], [desk[1] + " 전달", "완료"]];
+  const panel = $("rpPanel");
+  panel.innerHTML = `<div class="rp-proc${egg ? " egg" : ""}" role="status" aria-live="polite"><p class="rp-proc-h">신고를 처리하고 있습니다</p><ol id="rpSteps"></ol></div><div id="rpReceipt"></div>`;
+  panel.scrollIntoView({ block: "start", behavior: "smooth" });
+  let i = 0;
+  const tick = () => {
+    if (!$("rpSteps")) return;
+    if (i < steps.length) {
+      const [a, b, c] = steps[i++];
+      $("rpSteps").insertAdjacentHTML("beforeend", `<li class="${c || ""}"><span>${esc(a)}</span><b>${esc(b)}</b></li>`);
+      return setTimeout(tick, egg && i >= 3 ? 900 : 480);
+    }
+    if (egg) { EGG.mark("report"); return reportEgg(tel, loc); }
+    const rec = { no, t: now.getTime(), lv, loc };
+    rpSave([rec, ...rpLog().filter(r => r.no !== no)]);
+    $("rpReceipt").innerHTML = `
+      <div class="rp-receipt">
+        <p class="rp-rc-h"><span>RECEIPT</span>신고가 접수되었습니다</p>
+        <dl>
+          <dt>접수번호</dt><dd class="rp-no">${no}</dd>
+          <dt>접수 시각</dt><dd>${worldStamp(now)}</dd>
+          <dt>위험 등급</dt><dd><span class="z-lv lv${3 - lv}">${RP_LV[lv]}</span></dd>
+          <dt>발생 위치</dt><dd>${esc(loc)}</dd>
+          <dt>담당 상황실</dt><dd>${desk.join("<br>")}</dd>
+          <dt>처리 상태</dt><dd>상황실 배정 대기</dd>
+        </dl>
+        <p class="rp-rc-note">접수번호로 처리 현황을 조회할 수 있습니다. 추가 정황이 있으면 새 신고로 접수해 주십시오.</p>
+        <div class="rp-actions">
+          <button type="button" class="btn-navy" data-rpgo="${no}">처리 현황 조회</button>
+          <button type="button" class="btn-line" data-rpcopy="${no}">접수번호 복사</button>
+          <button type="button" class="btn-line" data-rpnew>새 신고</button>
+        </div>
+      </div>`;
+  };
+  setTimeout(tick, 300);
+}
+function reportEgg(tel, loc) {
+  $("rpReceipt").innerHTML = `
+    <div class="rp-receipt egg">
+      <p class="rp-rc-h"><span>DUPLICATE</span>이미 접수된 신고입니다</p>
+      <dl>
+        <dt>접수번호</dt><dd class="rp-no">SR-20200103-0001</dd>
+        <dt>접수 시각</dt><dd>2020.01.03 07:44</dd>
+        <dt>발생 위치</dt><dd>${esc(loc)}</dd>
+        <dt>신고자 연락처</dt><dd>${esc(tel)}</dd>
+        <dt>처리 상태</dt><dd class="rp-bad">출동 대원 미귀(未歸)</dd>
+        <dt>비고</dt><dd>해당 신고로 출동한 대원 4명이 아직 귀환하지 않았습니다.<br>동일 건에 대한 추가 신고는 접수되지 않습니다.</dd>
+      </dl>
+      <p class="rp-whisper" aria-hidden="true">— 신고해 주셔서 감사합니다. 계속 기다리고 있었습니다.</p>
+      <div class="rp-actions"><button type="button" class="btn-line" data-rpnew>확인</button></div>
+    </div>`;
+}
+function showReportStatus(no) {
+  const box = $("rpStatus"); if (!box) return;
+  const r = rpLog().find(x => x.no.toUpperCase() === no.trim().toUpperCase());
+  if (!r) { box.innerHTML = `<div class="placeholder">조회되는 신고 내역이 없습니다.<br>접수번호를 다시 확인해 주십시오.</div>`; return; }
+  const fast = r.lv === 0;
+  const plan = [["신고 접수", 0], ["상황실 배정", 1], ["현장 확인", fast ? 3 : 8], ["대응 조치", fast ? 10 : 25], [r.lv === 2 ? "모니터링 전환" : "상황 종결", fast ? 40 : 60]];
+  const el = (Date.now() - r.t) / 60000;
+  const cur = plan.reduce((a, s, i) => el >= s[1] ? i : a, 0);
+  box.innerHTML = `
+    <div class="rp-track">
+      <div class="rp-track-h"><b>${esc(r.no)}</b><span class="z-lv lv${3 - r.lv}">${RP_LV[r.lv]}</span><span>${esc(r.loc)}</span></div>
+      <ol>${plan.map((s, i) => `<li class="${i < cur ? "done" : i === cur ? "now" : ""}"><span class="rp-dot"></span><strong>${s[0]}</strong><em>${i <= cur ? worldStamp(new Date(r.t + s[1] * 60000)) : "대기"}</em></li>`).join("")}</ol>
+      <p class="rp-rc-note">${cur === plan.length - 1 ? "처리가 완료된 신고입니다." : "현재 <b>" + plan[cur][0] + "</b> 단계입니다. 처리 현황은 상황실 진행에 따라 갱신됩니다."}</p>
+    </div>`;
+}
+document.addEventListener("submit", e => {
+  if (e.target.id === "reportForm") { e.preventDefault(); runReport(e.target); }
+  if (e.target.id === "rpFind") { e.preventDefault(); rpFindNo = $("rpNo").value.trim(); showReportStatus(rpFindNo); }
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-rptab],[data-rpno],[data-rpgo],[data-rpcopy],[data-rpnew]"); if (!t) return;
+  if (t.dataset.rptab) { rpTab = t.dataset.rptab; renderReportPanel(); }
+  else if (t.dataset.rpno) { rpFindNo = t.dataset.rpno; $("rpNo").value = rpFindNo; showReportStatus(rpFindNo); }
+  else if (t.dataset.rpgo) { rpTab = "find"; rpFindNo = t.dataset.rpgo; renderReportPanel(); }
+  else if (t.dataset.rpcopy) {
+    const done = () => { t.textContent = "복사했습니다"; setTimeout(() => { t.textContent = "접수번호 복사"; }, 1500); };
+    (navigator.clipboard ? navigator.clipboard.writeText(t.dataset.rpcopy) : Promise.reject()).then(done).catch(() => { prompt("접수번호", t.dataset.rpcopy); });
+  }
+  else if ("rpnew" in t.dataset) { rpTab = "new"; renderReportPanel(); }
+});
+
+/* ---------- 방문 출입증 발급 ---------- */
+const VP_ORG = { "일반 방문객": "A (민원동)", "국가특이재난관리본부": "A·B (본관)", "협력기관 관계자": "A·B (본관)", "언론·취재": "A (홍보관)", "설위부 대원 지원자": "A·C (인사행정동)" };
+const VP_PURPOSE = ["민원 상담", "견학·안내", "업무 협의", "취재", "면접·채용"];
+let vpPhoto = null, vpNo = "", vpLogo = null;
+
+function initPass() {
+  vpNo = `VP-2032-${String(Math.floor(Math.random() * 90000) + 10000)}`;
+  if (!vpLogo) {
+    const img = new Image();
+    img.onload = () => { vpLogo = img; drawPass(); };
+    img.src = LOGO_SRC;
+  }
+  drawPass();
+}
+function tintedLogo(size, color) {
+  const c = document.createElement("canvas"); c.width = c.height = size;
+  const x = c.getContext("2d");
+  if (!vpLogo) return c;
+  const r = Math.min(size / vpLogo.width, size / vpLogo.height);
+  const w = vpLogo.width * r, h = vpLogo.height * r;
+  x.drawImage(vpLogo, (size - w) / 2, (size - h) / 2, w, h);
+  x.globalCompositeOperation = "source-in"; x.fillStyle = color; x.fillRect(0, 0, size, size);
+  return c;
+}
+function drawPass() {
+  const out = $("vpImg"); if (!out) return;
+  const W = 1012, H = 638, cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  const SANS = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  const SERIF = '"Noto Serif KR","Batang","Nanum Myeongjo",serif';
+  const name = ($("vpName") && $("vpName").value.trim()) || "성명 미기재";
+  const org = $("vpOrg") ? $("vpOrg").value : "일반 방문객";
+  const purpose = $("vpPurpose") ? $("vpPurpose").value : VP_PURPOSE[0];
+  const INK = "#141518", ACC = "#1f4fff", MUT = "#6b6d72";
+  g.fillStyle = "#f2f1ed"; g.fillRect(0, 0, W, H);
+  /* 망점 */
+  g.fillStyle = "rgba(20,21,24,.06)";
+  for (let y = 140; y < H - 60; y += 9) for (let x = (y / 9) % 2 ? 4 : 0; x < W; x += 9) g.fillRect(x, y, 1.6, 1.6);
+  /* 상단 띠 */
+  g.fillStyle = INK; g.fillRect(0, 0, W, 124);
+  g.drawImage(tintedLogo(76, "#ffffff"), 34, 24);
+  g.fillStyle = "#fff"; g.font = `900 46px ${SERIF}`; g.textBaseline = "alphabetic"; g.fillText("設衛部", 128, 70);
+  g.fillStyle = "#b9bbc0"; g.font = `500 14px ${SANS}`; g.fillText("SEOLWI-BU · 國家特異災難管理本部 直屬 特殊對應部署", 130, 100);
+  g.textAlign = "right"; g.fillStyle = "#fff"; g.font = `800 32px ${SANS}`; g.fillText("VISITOR PASS", W - 36, 64);
+  g.fillStyle = "#b9bbc0"; g.font = `600 17px ${SANS}`; g.fillText("방문 출입증", W - 36, 96);
+  g.textAlign = "left";
+  g.fillStyle = ACC; g.fillRect(0, 124, W, 10);
+  /* 사진 */
+  const px = 40, py = 166, pw = 214, ph = 272;
+  g.fillStyle = "#dcdbd6"; g.fillRect(px, py, pw, ph);
+  if (vpPhoto) {
+    const r = Math.max(pw / vpPhoto.width, ph / vpPhoto.height), w = vpPhoto.width * r, h = vpPhoto.height * r;
+    g.save(); g.beginPath(); g.rect(px, py, pw, ph); g.clip();
+    g.drawImage(vpPhoto, px + (pw - w) / 2, py + (ph - h) / 2, w, h); g.restore();
+  } else {
+    g.globalAlpha = .35; g.drawImage(tintedLogo(120, "#8d8c87"), px + (pw - 120) / 2, py + 62); g.globalAlpha = 1;
+    g.fillStyle = "#8d8c87"; g.font = `700 13px ${SANS}`; g.textAlign = "center"; g.fillText("PHOTO", px + pw / 2, py + 222); g.textAlign = "left";
+  }
+  g.strokeStyle = INK; g.lineWidth = 2; g.strokeRect(px, py, pw, ph);
+  /* 항목 */
+  const field = (label, value, x, y, size, maxW) => {
+    g.fillStyle = MUT; g.font = `600 14px ${SANS}`; g.fillText(label, x, y);
+    g.fillStyle = INK; let s = size; g.font = `800 ${s}px ${SANS}`;
+    while (g.measureText(value).width > maxW && s > 16) { s -= 2; g.font = `800 ${s}px ${SANS}`; }
+    g.fillText(value, x, y + s + 8);
+  };
+  field("성명 / NAME", name, 292, 186, 46, 680);
+  g.fillStyle = INK; g.fillRect(292, 262, 680, 2);
+  field("소속 / AFFILIATION", org, 292, 296, 24, 330);
+  field("방문 목적 / PURPOSE", purpose, 652, 296, 24, 320);
+  field("출입 구역 / ZONE", VP_ORG[org] || "A (민원동)", 292, 374, 24, 330);
+  field("유효기간 / VALID", worldStamp(new Date(), false) + " 당일", 652, 374, 24, 320);
+  /* 바코드 */
+  let h = 0; for (const c of vpNo + name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  g.fillStyle = INK;
+  for (let x = 292; x < 640;) { h = (h * 1103515245 + 12345) >>> 0; const w = 1 + (h >>> 29) % 3; if ((h >>> 16) & 1) g.fillRect(x, 470, w * 1.6, 62); x += w * 1.6 + 1.6; }
+  g.font = `600 15px "SFMono-Regular",Menlo,Consolas,monospace`; g.fillText(vpNo, 292, 556);
+  /* 직인 */
+  g.save(); g.translate(880, 498); g.rotate(-.06);
+  g.strokeStyle = "rgba(192,38,45,.88)"; g.lineWidth = 5; g.strokeRect(-58, -58, 116, 116);
+  g.lineWidth = 1.5; g.strokeRect(-50, -50, 100, 100);
+  g.fillStyle = "rgba(192,38,45,.88)"; g.font = `900 38px ${SERIF}`; g.textAlign = "center";
+  g.fillText("設衛", 0, -6); g.fillText("部印", 0, 38); g.restore(); g.textAlign = "left";
+  /* 하단 */
+  g.fillStyle = INK; g.fillRect(0, H - 50, W, 50);
+  g.fillStyle = "#c9ccd2"; g.font = `500 14px ${SANS}`; g.fillText("본 출입증은 발급 당일에 한하여 유효하며, 출입 시 항상 패용하여 주십시오.", 36, H - 20);
+  g.textAlign = "right"; g.fillStyle = "#8da2ff"; g.font = `700 14px ${SANS}`; g.fillText("— 자, 만인의 내일에 영광을.", W - 36, H - 20); g.textAlign = "left";
+  /* 모서리 */
+  g.fillStyle = ACC; g.fillRect(W - 40, H - 74, 24, 4); g.fillRect(W - 20, H - 94, 4, 24);
+  out.src = cv.toDataURL("image/png");
+}
+document.addEventListener("input", e => { if (e.target.closest && e.target.closest("#vpForm") && e.target.type !== "file") drawPass(); });
+document.addEventListener("change", e => {
+  if (e.target.id === "vpOrg" || e.target.id === "vpPurpose") drawPass();
+  if (e.target.id !== "vpPhoto") return;
+  const f = e.target.files && e.target.files[0];
+  if (!f) { vpPhoto = null; return drawPass(); }
+  const rd = new FileReader();
+  rd.onload = () => { const im = new Image(); im.onload = () => { vpPhoto = im; drawPass(); }; im.src = rd.result; };
+  rd.readAsDataURL(f);
+});
+document.addEventListener("click", e => {
+  if (e.target.id === "vpReset") { vpPhoto = null; const f = $("vpPhoto"); if (f) f.value = ""; drawPass(); }
+  if (e.target.id !== "vpSave") return;
+  const name = ($("vpName").value.trim() || "방문자").replace(/[\\/:*?"<>|]/g, "");
+  const a = document.createElement("a");
+  a.href = $("vpImg").src; a.download = `설위부_방문출입증_${name}.png`;
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
 window.addEventListener("hashchange", route);
 /* 새로고침 시 이벤트 화면(접근 제한)에 머물지 않고 정상 누리집으로 복귀 */
 if (/^#\/?restricted/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search + "#/");
 route();
 setTimeout(updatePathbar, 0);
 loadPostOverrides();
+renderStatusStrip();
+loadAlert();
 </script>
 </body>
 </html>
